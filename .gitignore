@@ -11,4 +11,8 @@
 
 # Outros
 *.log
-Salve o arquiv
+# Local secrets
+/weather.local.json
+/.env
+/.env.*
+!/.env.example

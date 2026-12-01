@@ -1,107 +1,34 @@
 # Weather App
 
-**Weather App** é uma aplicação Flutter que permite consultar a previsão meteorológica de qualquer cidade em tempo real. A interface apresenta um gradiente dinâmico, animações Lottie de acordo com o clima.
+Flutter learning project for looking up current weather and forecasts by city, with dynamic backgrounds, Lottie animations, PT/EN localisation, loading states and error handling.
 
----
+**Technologies:** Dart, Flutter, Provider, Lottie, HTTP and the OpenWeatherMap API.
 
-## 🚀 Funcionalidades
+## Run locally
 
-* Consultar o clima atual: descrição, temperatura e ícone.
-* Fundo com gradiente dinâmico conforme as condições meteorológicas.
-* Animações Lottie para chuva, nuvens e sol.
-* Indicador de loading e tratamento de erros.
-* Mensagem de boas-vindas antes da primeira pesquisa.
+Requires Flutter with Dart 3.7.2 or newer compatible SDK and an OpenWeatherMap key.
 
----
-
-## 📋 Pré-requisitos
-
-* Flutter SDK (versão >= 3.0) instalado e configurado no PATH.
-* Android Studio ou VS Code com plugins Flutter e Dart.
-* Android SDK configurado (e licenças aceites via `flutter doctor --android-licenses`).
-* Conta gratuita no OpenWeatherMap e API Key válida.
-
----
-
-## 🛠️ Instalação e execução
-
-1. **Clonar repositório**:
-
-   ```bash
-   git clone https://github.com/paula-marisa/weather_app.git
-   cd weather_app
-   ```
-
-2. **Instalar dependências**:
-
-   ```bash
-   flutter pub get
-   ```
-
-3. **Configurar API Key**:
-
-    * Abra `lib/services/weather_service.dart`.
-    * Substitua o valor de `_apiKey` pela tua chave obtida em [OpenWeatherMap](https://home.openweathermap.org/api_keys).
-
-4. **Executar no emulador/dispositivo**:
-
-    * Iniciar um AVD (Android Virtual Device) ou conectar um dispositivo físico.
-    * No terminal:
-
-      ```bash
-      flutter run
-      ```
-
----
-
-## 📂 Estrutura do projeto
-
-```
-weather_app/
-├─ android/                # Código nativo Android
-├─ ios/                    # Código nativo iOS
-├─ lib/                    # Código Dart principal
-│  ├─ main.dart            # Entrypoint da aplicação
-│  ├─ models/              # Modelos de dados (Weather, Forecast)
-│  ├─ services/            # Lógica de chamadas à API
-│  ├─ providers/           # State management (Provider)
-│  └─ ui/                  # Interfaces e widgets
-│     ├─ home_page.dart    # Página principal
-│     └─ widgets/          # Componentes reutilizáveis
-├─ assets/                 # Animações Lottie
-│  └─ animations/
-│     ├─ sunny.json        # Sol
-│     ├─ cloudy.json       # Nuvens
-│     └─ rain.json         # Chuva
-├─ pubspec.yaml            # Definições de dependências e assets
-└─ README.md               # Documentação e instruções
+```bash
+flutter pub get
+flutter run --dart-define=OPENWEATHER_API_KEY=YOUR_NEW_KEY
 ```
 
----
+For local configuration, create an untracked `weather.local.json` containing `{"OPENWEATHER_API_KEY":"YOUR_NEW_KEY"}`, then use:
 
-## 🎨 Design e experiência
+```bash
+flutter run --dart-define-from-file=weather.local.json
+```
 
-* **Gradiente**: cores seleccionadas conforme o estado do tempo para melhorar a legibilidade.
-* **Lottie**: animações leves que reflectem chuva, nuvens ou sol.
-* **Placeholder inicial**: menagem de boas-vindas antes de qualquer pesquisa.
-* **Hot Reload**: suporte total para desenvolvimento rápido.
+**Security:** revoke the previously committed key in the [OpenWeatherMap account](https://home.openweathermap.org/api_keys). Removing it from the latest source does not remove it from Git history. Do not commit keys or publish builds containing a personal key. Dart defines avoid committing secrets but are recoverable from client builds; production apps should call a server-side proxy holding the key, with appropriate access controls and rate limits. The present app is a local learning prototype, not a production deployment.
 
----
+The current-weather endpoint and geocoding are separate from the legacy One Call 2.5 forecast endpoint used by this prototype; access to forecasts depends on the provider's API version and subscription. No live API test is implied.
 
-## 🤝 Contribuição
+## Structure
 
-Contribuições são bem-vindas! Siga estes passos:
+- `lib/services/`: weather API requests.
+- `lib/models/`: weather and forecast models.
+- `lib/providers/`: weather state and locale.
+- `lib/ui/`: interface and widgets.
+- `assets/animations/`: Lottie animations.
 
-1. Fork deste repositório.
-2. Criar uma branch para a feature: `git checkout -b feature/nome-da-feature`.
-3. Fazer commit das tuas alterações: `git commit -m "feat: descrição da feature"`.
-4. Push para a branch: `git push origin feature/nome-da-feature`.
-5. Abra um Pull Request.
-
-Por favor, certifica-te de que o código segue as boas práticas do Flutter.
-
----
-
-## 📝 Licença
-
----
+Run `flutter analyze` and `flutter test` before publishing a build.
